@@ -1,18 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- Auto volume: an ear listening to the room, and the sound it sends back -->
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <!-- the ear -->
-    <g stroke="#3d4752" stroke-width="30">
-      <path d="M 62 150 C 62 80 125 38 190 38 C 270 38 325 95 325 175 C 325 245 285 280 250 320 C 220 355 215 395 190 425 C 165 455 115 460 85 435 C 68 420 60 402 60 385"/>
-      <path d="M 120 200 C 120 145 155 108 200 108 C 245 108 272 140 272 182"/>
-      <path d="M 150 225 C 150 190 172 168 200 168 C 228 168 245 190 245 222 C 245 262 210 280 180 290 C 150 300 140 320 140 345 C 140 370 118 382 100 372"/>
-      <path d="M 178 250 C 196 248 206 236 202 222"/>
-    </g>
-    <!-- the sound: three lines, the middle one longest, like a volume going up -->
-    <g stroke="#2f78c4" stroke-width="26">
-      <path d="M 385 175 L 445 160"/>
-      <path d="M 380 240 L 480 240"/>
-      <path d="M 385 305 L 445 320"/>
-    </g>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0097A7"/><g fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round" stroke-linecap="round" transform="translate(-40 20)"><path d="M150 214 a106 106 0 0 1 212 0 c0 62 -50 84 -62 122 c-12 40 -36 74 -82 74 c-30 0 -50 -16 -58 -36"/><path d="M206 222 a50 50 0 0 1 100 0 c0 30 -28 40 -40 60"/></g><g fill="#fff"><rect x="356" y="300" width="28" height="60" rx="10"/><rect x="398" y="240" width="28" height="120" rx="10"/><rect x="440" y="180" width="28" height="180" rx="10"/></g></svg>

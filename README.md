@@ -1,4 +1,4 @@
-# <img src='icon.svg' width='50' height='50' style='vertical-align:bottom'/> ovos-audio-transformer-plugin-autovolume
+# <img src='icon.png' card_color='#0097A7' width='50' height='50' style='vertical-align:bottom'/> ovos-audio-transformer-plugin-autovolume
 
 An [OpenVoiceOS](https://openvoiceos.org) audio transformer that speaks up
 when the room is noisy and softly when it is quiet: louder over the
