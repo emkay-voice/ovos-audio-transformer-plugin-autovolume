@@ -33,6 +33,7 @@ test = ["pytest"]
 Homepage = "https://github.com/emkay-voice/ovos-audio-transformer-plugin-autovolume"
 Issues = "https://github.com/emkay-voice/ovos-audio-transformer-plugin-autovolume/issues"
 Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-audio-transformer-plugin-autovolume/main/icon.svg"
 
 [project.entry-points."opm.transformer.audio"]
 ovos-audio-transformer-plugin-autovolume = "ovos_audio_transformer_plugin_autovolume:AutoVolumePlugin"

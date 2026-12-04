@@ -145,4 +145,4 @@ is new code under Apache-2.0; only the idea carries over.
 
 ## License
 
-Apache-2.0
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
