@@ -8,7 +8,7 @@ ROOT = Path(__file__).parent.parent
 PKG = ROOT / "ovos_audio_transformer_plugin_autovolume"
 PAGE = json.loads((PKG / "controlpanel.json").read_text())
 LANGS = ["en-US", "da-DK", "de-DE", "nl-NL", "fr-FR", "es-ES", "it-IT",
-         "pt-BR", "pt-PT", "ca-ES", "gl-ES", "eu-ES"]
+         "pt-BR", "pt-PT", "ca-ES", "gl-ES", "eu-ES", "sv-SE", "nb-NO"]
 HANDLED = {"ovos.autovolume." + m for m in ("status", "enable", "disable", "forget", "reload")}
 
 
