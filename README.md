@@ -143,6 +143,10 @@ The idea comes from my old Mycroft skill,
 read the listener's mic level and set the mixer to high, normal or low. This
 is new code under Apache-2.0; only the idea carries over.
 
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Plugins & Voices](https://github.com/orgs/emkay-voice/discussions/categories/plugins-voices) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-audio-transformer-plugin-autovolume/issues).
+
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
