@@ -1,0 +1,42 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  mycroft.volume.get:
+    when: 'increase / decrease / unmute: the result comes in mycroft.volume.get.response'
+  mycroft.volume.set:
+    when: sets the volume it learned for the noise in the room
+    data: '{percent, play_sound}'
+listens:
+  mycroft.volume.decrease:
+    does: 'increase / decrease / unmute: the result comes in mycroft.volume.get.response'
+  mycroft.volume.get.response:
+    does: 'the answer: the volume'
+  mycroft.volume.increase:
+    does: 'increase / decrease / unmute: the result comes in mycroft.volume.get.response'
+  mycroft.volume.mute.toggle:
+    does: 'increase / decrease / unmute: the result comes in mycroft.volume.get.response'
+  mycroft.volume.set:
+    does: learns from the user's own volume changes (noise → volume)
+  mycroft.volume.unmute:
+    does: 'increase / decrease / unmute: the result comes in mycroft.volume.get.response'
+  ovos.autovolume.disable:
+    does: turns automatic volume off
+  ovos.autovolume.enable:
+    does: turns automatic volume on
+  ovos.autovolume.forget:
+    does: forgets what it learned
+  ovos.autovolume.reload:
+    does: reads its settings again
+  ovos.autovolume.status:
+    does: answers whether it is on, and what it has learned
+  ovos.common_play.player.state:
+    does: follows whether the media player is playing
+  recognizer_loop:audio_output_end:
+    does: knows Emkay finished speaking
+  recognizer_loop:audio_output_start:
+    does: knows Emkay started speaking
+  recognizer_loop:record_begin:
+    does: knows Emkay started listening to a question
+  recognizer_loop:record_end:
+    does: knows Emkay stopped listening to a question
