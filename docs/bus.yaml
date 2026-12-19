@@ -3,23 +3,23 @@
 
 emits:
   mycroft.volume.get:
-    when: 'increase / decrease / unmute: the result comes in mycroft.volume.get.response'
+    when: asks the volume after the user changed it, to learn from it
   mycroft.volume.set:
     when: sets the volume it learned for the noise in the room
     data: '{percent, play_sound}'
 listens:
   mycroft.volume.decrease:
-    does: 'increase / decrease / unmute: the result comes in mycroft.volume.get.response'
+    does: learns from the user's own volume change
   mycroft.volume.get.response:
     does: 'the answer: the volume'
   mycroft.volume.increase:
-    does: 'increase / decrease / unmute: the result comes in mycroft.volume.get.response'
+    does: learns from the user's own volume change
   mycroft.volume.mute.toggle:
-    does: 'increase / decrease / unmute: the result comes in mycroft.volume.get.response'
+    does: learns from the user's own volume change
   mycroft.volume.set:
     does: learns from the user's own volume changes (noise → volume)
   mycroft.volume.unmute:
-    does: 'increase / decrease / unmute: the result comes in mycroft.volume.get.response'
+    does: learns from the user's own volume change
   ovos.autovolume.disable:
     does: turns automatic volume off
   ovos.autovolume.enable:
