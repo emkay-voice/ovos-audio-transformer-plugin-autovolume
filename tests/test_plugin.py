@@ -244,6 +244,18 @@ def test_learns_when_i_set_the_volume(make):
     assert p.target() > 0.85
 
 
+def test_the_listeners_barge_in_is_not_learned(make):
+    p = make(min_points=1)
+    learn_room(p)
+    feed(p, -40, 60)
+    # ovos-dinkum-listener turns the volume down while it listens, and back up
+    p.bus.emit(Message("mycroft.volume.set", {"percent": 0.3, "play_sound": False},
+                       {"skill_id": "dinkum-listener"}))
+    p.bus.emit(Message("mycroft.volume.set", {"percent": 0.52, "play_sound": False},
+                       {"skill_id": "dinkum-listener"}))
+    assert p.curve.points == []
+
+
 def test_its_own_changes_are_not_learned(make):
     p = make()
     learn_room(p)

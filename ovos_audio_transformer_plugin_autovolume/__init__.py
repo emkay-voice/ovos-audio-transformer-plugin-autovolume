@@ -41,6 +41,11 @@ from ovos_utils.log import LOG
 from ovos_audio_transformer_plugin_autovolume.curve import Curve, RoomRange, clamp
 
 PLUGIN_ID = "ovos-audio-transformer-plugin-autovolume"
+#: Volume changes the device makes by itself, not a choice of the user's:
+#: ovos-dinkum-listener's "fake barge-in" turns the volume down while it
+#: listens and back up after. Learned as choices, they taught the curve that
+#: the user wants the device quiet, and it crept down.
+NOT_A_CHOICE = {"dinkum-listener"}
 #: Pyodide (Emkay) can't start threads: work in on_audio there
 NO_THREADS = sys.platform == "emscripten"
 #: OCP player state "playing" (ovos_utils.ocp.PlayerState.PLAYING)
@@ -279,8 +284,12 @@ class AutoVolumePlugin(AudioTransformer):
     def _ours(message) -> bool:
         return (message.context or {}).get("source") == PLUGIN_ID
 
+    @staticmethod
+    def _automatic(message) -> bool:
+        return (message.context or {}).get("skill_id") in NOT_A_CHOICE
+
     def _on_volume_set(self, message):
-        if self._ours(message):
+        if self._ours(message) or self._automatic(message):
             return
         try:
             percent = float(message.data["percent"])
