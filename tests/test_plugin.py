@@ -165,6 +165,8 @@ def test_does_not_pump(make):
 @pytest.mark.parametrize("start,end", [
     ("recognizer_loop:audio_output_start", "recognizer_loop:audio_output_end"),
     ("recognizer_loop:record_begin", "recognizer_loop:record_end"),
+    ("ovos.audio.output.started", "ovos.audio.output.ended"),         # the ovos.* names
+    ("ovos.listener.record.started", "ovos.listener.record.ended"),
 ])
 def test_pauses_while_speaking_and_listening(make, start, end):
     p = make(tail_seconds=0.2)
