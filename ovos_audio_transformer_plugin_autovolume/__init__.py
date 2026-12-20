@@ -35,6 +35,7 @@ from typing import Optional
 
 import numpy as np
 from ovos_bus_client.message import Message
+from ovos_bus_names import on_both
 from ovos_plugin_manager.templates.transformers import AudioTransformer
 from ovos_utils.log import LOG
 
@@ -125,10 +126,11 @@ class AutoVolumePlugin(AudioTransformer):
         on("ovos.autovolume.forget", self._on_forget)
         on("ovos.autovolume.status", self._on_status)
         on("ovos.autovolume.reload", self._on_reload)
-        on("recognizer_loop:audio_output_start", lambda m: self._pause("_speaking", True))
-        on("recognizer_loop:audio_output_end", lambda m: self._pause("_speaking", False))
-        on("recognizer_loop:record_begin", lambda m: self._pause("_recording", True))
-        on("recognizer_loop:record_end", lambda m: self._pause("_recording", False))
+        # the old name and the ovos.* one (ovos-bus-names), once
+        on_both(self.bus, "recognizer_loop:audio_output_start", lambda m: self._pause("_speaking", True))
+        on_both(self.bus, "recognizer_loop:audio_output_end", lambda m: self._pause("_speaking", False))
+        on_both(self.bus, "recognizer_loop:record_begin", lambda m: self._pause("_recording", True))
+        on_both(self.bus, "recognizer_loop:record_end", lambda m: self._pause("_recording", False))
         on("ovos.common_play.player.state", self._on_player_state)
         on("mycroft.volume.set", self._on_volume_set)
         for kind in ("increase", "decrease", "unmute", "mute.toggle"):
